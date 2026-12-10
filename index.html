@@ -158,6 +158,24 @@
       animation: marquee-scroll 38s linear infinite;
     }
 
+    /* Mockup Floating Animations */
+    @keyframes mockup-float-ebook {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes mockup-float-phone {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .mockup-animate-ebook {
+      animation: mockup-float-ebook 4.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    .mockup-animate-phone {
+      animation: mockup-float-phone 4.2s ease-in-out infinite 0.7s;
+      will-change: transform;
+    }
+
     /* FAQ Accordion */
     .faq-content {
       max-height: 0;
@@ -279,75 +297,53 @@
           </div>
         </div>
 
-        <!-- Coluna Direita: Mockup Interativo Visual do App no Celular -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="w-full max-w-[360px] rounded-[2.2rem] bg-[#111111] border border-white/15 p-3 shadow-[0_25px_70px_rgba(0,0,0,0.9)] relative">
-            <div class="absolute -inset-0.5 rounded-[2.25rem] bg-gradient-to-b from-[#FF4500]/30 via-transparent to-white/10 -z-10 blur-sm"></div>
+        <!-- Coluna Direita: Composição 3D Ebook + App Web no Celular -->
+        <div class="lg:col-span-5 relative mt-4 lg:mt-0">
+          <!-- Brilhos de fundo -->
+          <div class="absolute -top-8 -left-8 w-64 h-64 rounded-full bg-[#FF4500]/15 blur-3xl -z-10"></div>
+          <div class="absolute -bottom-8 -right-4 w-52 h-52 rounded-full bg-[#FF4500]/10 blur-2xl -z-10"></div>
 
-            <!-- Screen -->
-            <div class="bg-[#050505] rounded-[1.7rem] p-4 border border-white/10 space-y-4">
-              <!-- Top App Bar -->
-              <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <div>
-                  <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF4500]">BAR DE BOLSO</span>
-                  <h2 class="font-serif text-base font-semibold text-white">O que tem na geladeira?</h2>
+          <div class="relative w-full max-w-md mx-auto flex items-end justify-center select-none py-4 px-2">
+            <!-- Ebook Mockup (Atrás / Esquerda) -->
+            <div class="w-[62%] relative z-10 mockup-animate-ebook">
+              <div class="transition-transform duration-300 hover:scale-105 relative">
+                <img
+                  src="img/mockup_pack_ebook.webp"
+                  alt="Guia Completo 54 Drinks Ebook"
+                  class="w-full h-auto drop-shadow-[0_20px_40px_rgba(0,0,0,0.85)] object-contain block"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+                <div class="absolute -bottom-3 left-1 sm:left-2 bg-[#111111]/95 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-xl shadow-lg flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#FF4500] animate-pulse"></span>
+                  <span class="text-[11px] font-semibold text-white whitespace-nowrap">Ebook PDF Incluso</span>
                 </div>
-                <span class="text-[10px] font-mono bg-white/10 text-gray-200 px-2.5 py-1 rounded-full">54 drinks</span>
-              </div>
-
-              <!-- Filter Pills -->
-              <div class="flex flex-wrap gap-1.5 text-[11px]">
-                <span class="bg-[#FF4500] text-white px-2.5 py-1 rounded-full font-medium">Limão</span>
-                <span class="bg-[#FF4500] text-white px-2.5 py-1 rounded-full font-medium">Vodka</span>
-                <span class="bg-white/5 border border-white/10 text-gray-300 px-2.5 py-1 rounded-full">Gengibre</span>
-                <span class="bg-white/5 border border-white/10 text-gray-300 px-2.5 py-1 rounded-full">Encontro a dois</span>
-              </div>
-
-              <!-- Sample Recipe Card inside Mockup -->
-              <div class="bg-[#111111] border border-white/10 rounded-2xl p-3.5 space-y-3">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <span class="text-[10px] font-mono uppercase text-gray-400">CLÁSSICOS REIMAGINADOS</span>
-                    <h3 class="font-serif text-lg font-semibold text-white">Moscow Mule Sem Caneca</h3>
-                  </div>
-                  <span class="text-[10px] font-mono bg-[#FF4500]/15 text-[#FF4500] border border-[#FF4500]/30 px-2 py-0.5 rounded-full whitespace-nowrap">2 min</span>
-                </div>
-
-                <!-- Cost Comparison Pill -->
-                <div class="grid grid-cols-2 gap-2 text-center bg-[#050505] border border-white/10 rounded-xl p-2">
-                  <div>
-                    <span class="block text-[10px] text-gray-400">No bar</span>
-                    <span class="font-mono text-xs text-gray-400 line-through">R$ 44,00</span>
-                  </div>
-                  <div class="border-l border-white/10">
-                    <span class="block text-[10px] text-[#FF4500]">Em casa</span>
-                    <span class="font-mono text-sm font-bold text-white">R$ 6,40</span>
-                  </div>
-                </div>
-
-                <!-- 3-Step Clean Mode -->
-                <div class="space-y-1.5 text-xs text-gray-300">
-                  <div class="flex items-center gap-2">
-                    <span class="w-4 h-4 rounded-full bg-white/10 text-[10px] font-mono flex items-center justify-center text-white">1</span>
-                    <span>1 dose (1 copinho) de vodka + suco de ½ limão</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="w-4 h-4 rounded-full bg-white/10 text-[10px] font-mono flex items-center justify-center text-white">2</span>
-                    <span>Complete com muito gelo + 150 ml de ginger ale</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="w-4 h-4 rounded-full bg-[#FF4500] text-[10px] font-mono flex items-center justify-center text-white">3</span>
-                    <span>Espuma rápida de gengibre com colher — sirva!</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Bottom Action Bar -->
-              <div class="flex items-center justify-between text-[11px] text-gray-400 pt-1">
-                <span class="inline-flex items-center gap-1"><iconify-icon icon="lucide:shopping-cart" class="text-[#FF4500]"></iconify-icon> Lista automática</span>
-                <span class="inline-flex items-center gap-1"><iconify-icon icon="lucide:sparkles" class="text-[#FF4500]"></iconify-icon> Zero coqueteleira</span>
               </div>
             </div>
+
+            <!-- Smartphone Mockup (Frente / Direita) -->
+            <div class="w-[46%] -ml-[16%] -mb-3 relative z-20 mockup-animate-phone">
+              <div class="transition-transform duration-300 hover:scale-105 relative">
+                <img
+                  src="img/mockup_pack_mobile.webp"
+                  alt="App Web Bar de Bolso no Celular"
+                  class="w-full h-auto drop-shadow-[0_24px_45px_rgba(0,0,0,0.9)] object-contain block"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+                <div class="absolute -top-3 right-0 bg-[#FF4500] text-white border border-white/20 px-3 py-1.5 rounded-xl shadow-lg flex items-center gap-1.5">
+                  <iconify-icon icon="lucide:smartphone" class="text-sm"></iconify-icon>
+                  <span class="text-[11px] font-bold whitespace-nowrap">App Web no Celular</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-5">
+            <span class="text-xs font-medium text-[#ffe0e0] bg-[#111111] border border-white/15 px-4 py-1.5 rounded-full inline-flex items-center gap-2">
+              <iconify-icon icon="lucide:check-circle-2" class="text-[#FF4500] text-sm"></iconify-icon>
+              Acesso Imediato · Sem mensalidades · iOS e Android
+            </span>
           </div>
         </div>
 
@@ -1035,6 +1031,9 @@
         <!-- PLANO 1: START / GUIA RÁPIDO (R$ 19,90) -->
         <div class="bg-[#111111] border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between order-3 lg:order-1 reveal">
           <div>
+            <div class="w-full flex items-center justify-center pt-2 pb-3 mb-4 bg-gradient-to-b from-white/[0.04] to-transparent rounded-2xl border border-white/10 overflow-hidden group">
+              <img src="img/mockup_plano_start.webp" alt="Mockup Guia Rápido 18 Drinks" class="h-44 sm:h-48 w-auto object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105" loading="lazy" />
+            </div>
             <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400 block mb-1">PLANO 01 · START</span>
             <h3 class="font-serif text-2xl font-semibold text-white mb-1">Guia Rápido: 18 Drinks</h3>
             <p class="text-xs text-gray-400 mb-5">Para começar hoje gastando menos de R$ 20 com os clássicos essenciais em PDF.</p>
@@ -1084,6 +1083,9 @@
         <!-- PLANO 2: COMPLETO DIGITAL (R$ 29,90) -->
         <div class="bg-[#111111] border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between order-2 lg:order-3 reveal">
           <div>
+            <div class="w-full flex items-center justify-center pt-2 pb-3 mb-4 bg-gradient-to-b from-white/[0.04] to-transparent rounded-2xl border border-white/10 overflow-hidden group">
+              <img src="img/mockup_plano_completo.webp" alt="Mockup Guia Completo 54 Drinks" class="h-44 sm:h-48 w-auto object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105" loading="lazy" />
+            </div>
             <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400 block mb-1">PLANO 02 · DIGITAL</span>
             <h3 class="font-serif text-2xl font-semibold text-white mb-1">Guia Completo: 54 Drinks</h3>
             <p class="text-xs text-gray-400 mb-5">Todo o repertório das 6 categorias em PDF completo para consultar no celular.</p>
@@ -1142,6 +1144,10 @@
           </div>
 
           <div>
+            <div class="w-full flex items-end justify-center pt-3 pb-3 mb-4 bg-gradient-to-b from-[#FF4500]/10 to-transparent rounded-2xl border border-[#FF4500]/25 overflow-hidden group relative">
+              <img src="img/mockup_pack_ebook.webp" alt="Pack Anfitrião Pro Ebook" class="h-40 sm:h-44 w-auto object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 relative z-10" loading="lazy" />
+              <img src="img/mockup_pack_mobile.webp" alt="Pack Anfitrião Pro App Mobile" class="h-40 sm:h-44 -ml-10 w-auto object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 relative z-20" loading="lazy" />
+            </div>
             <span class="font-mono text-[11px] uppercase tracking-wider text-[#FF4500] block mb-1">OFERTA COMPLETA · APP WEB</span>
             <h3 class="font-serif text-2xl font-semibold text-white mb-1">Pack Anfitrião Pro</h3>
             <p class="text-xs text-gray-300 mb-5">O Aplicativo Web Interativo completo no celular + 54 drinks + todos os bônus.</p>
