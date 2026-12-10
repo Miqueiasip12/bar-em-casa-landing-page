@@ -1,0 +1,48 @@
+{
+  "project": "App Bar de Bolso — Avatares Brasileiros Realistas para Prints de WhatsApp",
+  "aspect_ratio": "1:1",
+  "avatars": [
+    {
+      "id": "avatar_01_lucas",
+      "name": "Lucas Mendes",
+      "city": "São Paulo, SP",
+      "filename": "avatar_01_lucas.webp",
+      "prompt": "Natural candid smartphone selfie of a 28-year-old Brazilian man with short dark hair and light stubble, wearing a casual dark t-shirt, smiling naturally in warm indoor apartment living room lighting, slightly imperfect smartphone camera quality, authentic everyday WhatsApp profile photo, zero studio lighting, zero airbrushing."
+    },
+    {
+      "id": "avatar_02_fernanda",
+      "name": "Fernanda Ribeiro",
+      "city": "Belo Horizonte, MG",
+      "filename": "avatar_02_fernanda.webp",
+      "prompt": "Natural candid smartphone selfie of a 31-year-old Brazilian woman with wavy brown hair and warm smile, wearing casual summer top, sitting outdoors on a sunny balcony with plants blurred behind, natural daylight, authentic WhatsApp profile picture, zero studio glamour, zero AI skin smoothing."
+    },
+    {
+      "id": "avatar_03_rafael",
+      "name": "Rafael Costa",
+      "city": "Rio de Janeiro, RJ",
+      "filename": "avatar_03_rafael.webp",
+      "prompt": "Natural candid smartphone photo of a 34-year-old Brazilian man smiling at a weekend daytime barbecue with friends blurred in the background, wearing a casual polo shirt, natural outdoor shade lighting, authentic everyday WhatsApp profile photo, zero studio look."
+    },
+    {
+      "id": "avatar_04_camila",
+      "name": "Camila Tavares",
+      "city": "Curitiba, PR",
+      "filename": "avatar_04_camila.webp",
+      "prompt": "Natural candid smartphone selfie of a 26-year-old Brazilian woman with dark hair tied back loosely, smiling gently at a cozy coffee shop table, warm indoor natural window light, casual everyday WhatsApp profile picture, authentic skin texture, zero studio lighting."
+    },
+    {
+      "id": "avatar_05_thiago",
+      "name": "Thiago Almeida",
+      "city": "Campinas, SP",
+      "filename": "avatar_05_thiago.webp",
+      "prompt": "Natural candid smartphone selfie of a 29-year-old Brazilian man with glasses and short beard, wearing a casual grey hoodie in his home kitchen, warm evening indoor light, authentic everyday WhatsApp profile picture, zero studio lighting, realistic."
+    },
+    {
+      "id": "avatar_06_juliana",
+      "name": "Juliana Martins",
+      "city": "Porto Alegre, RS",
+      "filename": "avatar_06_juliana.webp",
+      "prompt": "Natural candid smartphone selfie of a 33-year-old Brazilian woman with light brown hair smiling warmly in an apartment living room during golden hour, casual blouse, authentic everyday WhatsApp profile picture, realistic smartphone photo."
+    }
+  ]
+}

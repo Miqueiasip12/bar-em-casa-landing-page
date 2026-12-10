@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Bar de Bolso — 50+ Drinks de Bar em Casa com até 5 Ingredientes</title>
+  <meta name="description" content="Faça drinks de R$ 45 do bar em casa gastando R$ 6 — sem coqueteleira, usando só o que tem no mercado e em até 3 minutos." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            surface: '#111111',
+            surfaceLight: '#181818',
+            accent: '#FF4500',
+            accentHover: '#e03d00',
+            warmCream: '#ffe0e0',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Iconify Icons -->
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <!-- Google Fonts: Playfair Display + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050505;
+      --accent: #FF4500;
+      --card: #111111;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: #ffffff;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Subtle Noise Texture Overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0.045;
+      mix-blend-mode: overlay;
+      background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    }
+
+    /* Dot Grid Background */
+    .bg-dot-dark {
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Reveal Animation Styles */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Accent Glow Button */
+    .btn-accent {
+      background-color: #FF4500;
+      color: #ffffff;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 28px rgba(255, 69, 0, 0.32);
+    }
+    .btn-accent:hover {
+      background-color: #e03d00;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(255, 69, 0, 0.45);
+    }
+
+    /* Botão Dinâmico da Oferta Principal VIP (Pulse + Shimmer) */
+    .btn-dynamic-cta {
+      background-color: #FF4500;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      animation: cta-pulse 2.6s infinite ease-in-out;
+      box-shadow: 0 6px 24px rgba(255, 69, 0, 0.4);
+      transition: all 0.25s ease;
+    }
+    .btn-dynamic-cta:hover {
+      background-color: #e03d00;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 38px rgba(255, 69, 0, 0.55);
+    }
+    .btn-dynamic-cta::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.38) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: cta-shimmer 3.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+    @keyframes cta-pulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 6px 22px rgba(255, 69, 0, 0.35), 0 0 0 0 rgba(255, 69, 0, 0.55);
+      }
+      50% {
+        transform: scale(1.025);
+        box-shadow: 0 10px 30px rgba(255, 69, 0, 0.5), 0 0 0 8px rgba(255, 69, 0, 0);
+      }
+    }
+    @keyframes cta-shimmer {
+      0% { left: -60%; }
+      45% { left: 130%; }
+      100% { left: 130%; }
+    }
+
+    /* Marquee for Testimonials */
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 38s linear infinite;
+    }
+
+    /* FAQ Accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-item.open .faq-content {
+      max-height: 320px;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      color: #FF4500;
+    }
+  </style>
+</head>
+<body class="bg-[#050505] text-white antialiased selection:bg-[#FF4500] selection:text-white bg-dot-dark">
+
+  <!-- Global Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- ======================================================== -->
+  <!-- 1. BARRA DE URGÊNCIA SUPERIOR (SLIM)                     -->
+  <!-- ======================================================== -->
+  <aside class="bg-gradient-to-r from-[#cc3700] via-[#FF4500] to-[#cc3700] text-white border-b border-white/15 px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-center tracking-tight relative z-40">
+    <div class="max-w-5xl mx-auto flex items-center justify-center gap-2 sm:gap-3 whitespace-nowrap">
+      <div class="flex items-center gap-1.5">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+        </span>
+        <span class="uppercase tracking-wider">
+          <span class="hidden sm:inline">CONDIÇÃO DE LANÇAMENTO · </span>PLANOS A PARTIR DE R$ 19,90 EXPIRAM EM:
+        </span>
+      </div>
+      <div class="bg-[#050505] text-white border border-white/20 px-2.5 py-0.5 rounded-full font-mono font-bold text-[11px] sm:text-xs inline-flex items-center gap-1.5">
+        <iconify-icon icon="lucide:clock" class="text-[#FF4500] text-xs"></iconify-icon>
+        <span id="countdown-timer">14:52</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- 2. NAVBAR CLEAN (SEM DISTRAÇÕES)                         -->
+  <!-- ======================================================== -->
+  <nav id="main-nav" class="sticky top-0 z-40 transition-all duration-300 bg-[#050505]/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 min-w-0 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-[#FF4500]/15 border border-[#FF4500]/40 flex items-center justify-center text-[#FF4500] flex-shrink-0 group-hover:bg-[#FF4500] group-hover:text-white transition-colors">
+          <iconify-icon icon="lucide:martini" class="text-lg sm:text-xl"></iconify-icon>
+        </div>
+        <div class="min-w-0">
+          <span class="font-serif font-bold text-base sm:text-xl tracking-tight text-white block leading-tight truncate">
+            App Bar de <span class="italic text-[#FF4500]">Bolso</span>
+          </span>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-gray-400 block truncate">
+            FÓRMULA CASEIRA · DRINKS DE R$ 45 POR R$ 6
+          </span>
+        </div>
+      </a>
+
+      <a href="#planos" class="btn-accent text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full inline-flex items-center gap-2 whitespace-nowrap flex-shrink-0">
+        <span>Ver Planos</span>
+        <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ======================================================== -->
+  <!-- 3. HERO SECTION (PRIMEIRA DOBRA)                         -->
+  <!-- ======================================================== -->
+  <header class="relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <!-- Ambient Glow -->
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[620px] h-[340px] bg-[#FF4500]/15 blur-[130px] rounded-full pointer-events-none -z-10"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Coluna Esquerda: Copy Principal -->
+        <div class="lg:col-span-7 space-y-5 text-left">
+          <div class="inline-flex items-center gap-2 max-w-full bg-white/5 border border-white/15 backdrop-blur-sm rounded-2xl sm:rounded-full px-3.5 py-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.08em] sm:tracking-widest text-[#ffe0e0] leading-relaxed">
+            <span class="w-2 h-2 rounded-full bg-[#FF4500] flex-shrink-0"></span>
+            <span>NUNCA MAIS VOCÊ PRECISARÁ IR NA AMBEV</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-semibold leading-[1.1] tracking-tight text-white">
+            Faça drinks de <span class="text-[#FF4500] italic">R$ 45</span> do bar na sua casa gastando <span class="underline decoration-[#FF4500]/70 decoration-2 underline-offset-4">R$ 6</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-300 font-light leading-relaxed max-w-2xl">
+            Sem coqueteleira profissional, sem ingredientes raros e pronto em até <strong class="text-white font-medium">3 minutos</strong>. O aplicativo de bolso com <strong class="text-white font-medium">54 receitas padronizadas</strong> usando medidas caseiras (colher e copo) e o que você já encontra no mercado.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <a href="#oferta" class="btn-accent px-6 py-4 rounded-full font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 text-center">
+              <span>VER PLANOS A PARTIR DE R$ 19,90</span>
+              <iconify-icon icon="lucide:arrow-right" class="text-lg"></iconify-icon>
+            </a>
+            <a href="#funcionalidades" class="px-6 py-4 rounded-full font-medium text-sm sm:text-base border border-white/15 bg-white/5 hover:bg-white/10 text-gray-200 inline-flex items-center justify-center gap-2 transition-colors text-center">
+              <iconify-icon icon="lucide:smartphone" class="text-[#FF4500] text-lg"></iconify-icon>
+              <span>Pack Anfitrião Pro (R$39,90)</span>
+            </a>
+          </div>
+
+          <!-- Badges de Confiança -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs text-gray-300">
+            <div class="flex items-center gap-2 bg-[#111111] border border-white/10 rounded-xl px-3 py-2.5">
+              <iconify-icon icon="lucide:badge-dollar-sign" class="text-[#FF4500] text-base flex-shrink-0"></iconify-icon>
+              <span>R$ 5 a R$ 10 por copo</span>
+            </div>
+            <div class="flex items-center gap-2 bg-[#111111] border border-white/10 rounded-xl px-3 py-2.5">
+              <iconify-icon icon="lucide:timer" class="text-[#FF4500] text-base flex-shrink-0"></iconify-icon>
+              <span>Pronto em até 3 minutos</span>
+            </div>
+            <div class="flex items-center gap-2 bg-[#111111] border border-white/10 rounded-xl px-3 py-2.5">
+              <iconify-icon icon="lucide:smartphone" class="text-[#FF4500] text-base flex-shrink-0"></iconify-icon>
+              <span>Acesso imediato no celular</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Mockup Interativo Visual do App no Celular -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-[360px] rounded-[2.2rem] bg-[#111111] border border-white/15 p-3 shadow-[0_25px_70px_rgba(0,0,0,0.9)] relative">
+            <div class="absolute -inset-0.5 rounded-[2.25rem] bg-gradient-to-b from-[#FF4500]/30 via-transparent to-white/10 -z-10 blur-sm"></div>
+
+            <!-- Screen -->
+            <div class="bg-[#050505] rounded-[1.7rem] p-4 border border-white/10 space-y-4">
+              <!-- Top App Bar -->
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                  <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF4500]">BAR DE BOLSO</span>
+                  <h2 class="font-serif text-base font-semibold text-white">O que tem na geladeira?</h2>
+                </div>
+                <span class="text-[10px] font-mono bg-white/10 text-gray-200 px-2.5 py-1 rounded-full">54 drinks</span>
+              </div>
+
+              <!-- Filter Pills -->
+              <div class="flex flex-wrap gap-1.5 text-[11px]">
+                <span class="bg-[#FF4500] text-white px-2.5 py-1 rounded-full font-medium">Limão</span>
+                <span class="bg-[#FF4500] text-white px-2.5 py-1 rounded-full font-medium">Vodka</span>
+                <span class="bg-white/5 border border-white/10 text-gray-300 px-2.5 py-1 rounded-full">Gengibre</span>
+                <span class="bg-white/5 border border-white/10 text-gray-300 px-2.5 py-1 rounded-full">Encontro a dois</span>
+              </div>
+
+              <!-- Sample Recipe Card inside Mockup -->
+              <div class="bg-[#111111] border border-white/10 rounded-2xl p-3.5 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-mono uppercase text-gray-400">CLÁSSICOS REIMAGINADOS</span>
+                    <h3 class="font-serif text-lg font-semibold text-white">Moscow Mule Sem Caneca</h3>
+                  </div>
+                  <span class="text-[10px] font-mono bg-[#FF4500]/15 text-[#FF4500] border border-[#FF4500]/30 px-2 py-0.5 rounded-full whitespace-nowrap">2 min</span>
+                </div>
+
+                <!-- Cost Comparison Pill -->
+                <div class="grid grid-cols-2 gap-2 text-center bg-[#050505] border border-white/10 rounded-xl p-2">
+                  <div>
+                    <span class="block text-[10px] text-gray-400">No bar</span>
+                    <span class="font-mono text-xs text-gray-400 line-through">R$ 44,00</span>
+                  </div>
+                  <div class="border-l border-white/10">
+                    <span class="block text-[10px] text-[#FF4500]">Em casa</span>
+                    <span class="font-mono text-sm font-bold text-white">R$ 6,40</span>
+                  </div>
+                </div>
+
+                <!-- 3-Step Clean Mode -->
+                <div class="space-y-1.5 text-xs text-gray-300">
+                  <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-white/10 text-[10px] font-mono flex items-center justify-center text-white">1</span>
+                    <span>1 dose (1 copinho) de vodka + suco de ½ limão</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-white/10 text-[10px] font-mono flex items-center justify-center text-white">2</span>
+                    <span>Complete com muito gelo + 150 ml de ginger ale</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-[#FF4500] text-[10px] font-mono flex items-center justify-center text-white">3</span>
+                    <span>Espuma rápida de gengibre com colher — sirva!</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Action Bar -->
+              <div class="flex items-center justify-between text-[11px] text-gray-400 pt-1">
+                <span class="inline-flex items-center gap-1"><iconify-icon icon="lucide:shopping-cart" class="text-[#FF4500]"></iconify-icon> Lista automática</span>
+                <span class="inline-flex items-center gap-1"><iconify-icon icon="lucide:sparkles" class="text-[#FF4500]"></iconify-icon> Zero coqueteleira</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- 4. CHOQUE DE REALIDADE: TABELA COMPARATIVA               -->
+  <!-- ======================================================== -->
+  <section id="comparativo" class="py-10 sm:py-14 border-y border-white/10 bg-[#0a0a0a]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-7 reveal">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-[#FF4500] block mb-2">A CONTA QUE NINGUÉM FAZ</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-white mb-2">
+          Quanto custa uma única noite pedindo drinks fora?
+        </h2>
+        <p class="text-sm sm:text-base text-gray-400">
+          Compare o gasto real entre pedir em um bar comum e preparar os mesmos clássicos em casa.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-white/10 bg-[#111111] reveal">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-white/10 bg-white/[0.03]">
+              <th class="p-4 font-mono text-[11px] uppercase tracking-wider text-gray-400">Critério</th>
+              <th class="p-4 font-semibold text-gray-400">Bar / Restaurante</th>
+              <th class="p-4 font-semibold text-[#FF4500]">App Bar de Bolso (Em Casa)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr>
+              <td class="p-4 font-medium text-white">Preço por drink</td>
+              <td class="p-4 text-gray-400">R$ 35 a R$ 55 por taça</td>
+              <td class="p-4 text-white font-semibold">R$ 5 a R$ 10 por copo</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-white">Noite a dois (4 drinks)</td>
+              <td class="p-4 text-gray-400">R$ 160 a R$ 220 + 10% + Uber</td>
+              <td class="p-4 text-white font-semibold">R$ 24 a R$ 38 no total</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-white">Equipamento exigido</td>
+              <td class="p-4 text-gray-400">Coqueteleira, dosador, barman</td>
+              <td class="p-4 text-white font-semibold">Colher, copo e gelo de casa</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-white">Ingredientes</td>
+              <td class="p-4 text-gray-400">Xaropes importados e licores caros</td>
+              <td class="p-4 text-white font-semibold">Máx. 5 itens de supermercado</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-white">Tempo de preparo</td>
+              <td class="p-4 text-gray-400">Espera de 15–25 min na mesa</td>
+              <td class="p-4 text-white font-semibold">Modo Preparo Rápido (até 3 min)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-5 rounded-2xl border border-[#FF4500]/30 bg-[#FF4500]/10 p-4 sm:p-5 flex items-start sm:items-center gap-3.5 reveal">
+        <iconify-icon icon="lucide:lightbulb" class="text-[#FF4500] text-2xl flex-shrink-0 mt-0.5 sm:mt-0"></iconify-icon>
+        <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+          <strong class="text-white">A matemática é direta:</strong> Um único drink em um bar (R$ 35–55) custa mais do que qualquer um dos planos do <strong class="text-white">App Bar de Bolso (a partir de R$ 19,90, ou R$ 39,90 no Pack VIP completo)</strong>. No primeiro copo que você preparar hoje à noite, o investimento já se pagou.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 5. PONTE DA EPIFANIA / HISTÓRIA DE ORIGEM                -->
+  <!-- ======================================================== -->
+  <section id="historia-origem" class="py-10 sm:py-14 border-b border-white/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-6 reveal">
+        <span class="inline-block text-[11px] font-mono uppercase tracking-widest px-3.5 py-1 rounded-full border border-white/15 bg-white/5 text-gray-300 mb-3">
+          📖 POR QUE ESSE APP EXISTE
+        </span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-white leading-tight">
+          "Eu parei de pagar R$ 48 num drink aguado — e parei de travar na cozinha quando recebo alguém em casa."
+        </h2>
+      </div>
+
+      <div class="bg-[#111111] border border-white/10 rounded-3xl p-6 sm:p-9 space-y-4 text-sm sm:text-base text-gray-300 leading-relaxed reveal">
+        <p>
+          Se você gosta de receber amigos, fazer um churrasco no fim de semana ou preparar um encontro a dois em casa, conhece exatamente essa cena: na hora de servir algo para beber, você abre a geladeira e acaba indo sempre para o mesmo básico — cerveja comum, vinho simples ou destilado puro com gelo.
+        </p>
+        <p>
+          Não porque você não queira surpreender. Mas porque todo vídeo na internet faz parecer que preparar um bom drink exige <strong class="text-white">coqueteleira de inox, dosador milimetrado, xaropes importados e 10 garrafas diferentes</strong> paradas no armário.
+        </p>
+        <p class="border-l-2 border-[#FF4500] pl-4 text-white font-medium italic">
+          A virada de chave: o segredo dos drinks equilibrados de bar não está nos acessórios caros — está na proporção exata entre base, acidez e dulçor, traduzida para medidas que você já tem na gaveta.
+        </p>
+        <p>
+          Em vez de uma apostila em PDF esquecida nos downloads ou vídeos longos que você precisa pausar com a mão molhada, criamos o <strong class="text-white">App Bar de Bolso</strong>: um aplicativo web interativo pensado para funcionar direto no celular, no balcão da cozinha, em menos de 3 minutos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 6. FUNCIONALIDADES + 6 CATEGORIAS (54 DRINKS) COM F-B-M  -->
+  <!-- ======================================================== -->
+  <section id="funcionalidades" class="py-10 sm:py-14 border-b border-white/10 bg-[#0a0a0a]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-[#FF4500] block mb-2">O QUE TEM DENTRO DO APP</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-white mb-2">
+          6 Ferramentas de Anfitrião + 54 Receitas Padronizadas
+        </h2>
+        <p class="text-sm sm:text-base text-gray-400">
+          Nada de enrolação teórica. Cada recurso foi desenhado para resolver um problema real na cozinha.
+        </p>
+      </div>
+
+      <!-- 6 Funcionalidades com Balas F-B-M -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-12">
+        <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/50 transition-colors rounded-2xl overflow-hidden reveal">
+          <div class="relative aspect-video overflow-hidden bg-black">
+            <img src="img/feat_01_filtro_geladeira.webp" alt="Filtro O que eu tenho na geladeira" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+          </div>
+          <div class="p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#FF4500]">01 · GELADEIRA</span>
+              <iconify-icon icon="lucide:search" class="text-gray-400 text-lg"></iconify-icon>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-white">Filtro "O que eu tenho na geladeira"</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Busque pelos ingredientes que já estão em casa e veja na hora os drinks possíveis sem precisar sair para comprar nada.
+            </p>
+            <p class="text-xs text-gray-200 pt-1 border-t border-white/10">
+              <strong class="text-[#FF4500]">Na prática:</strong> Você salva qualquer noite ou visita inesperada em menos de 3 minutos.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/50 transition-colors rounded-2xl overflow-hidden reveal">
+          <div class="relative aspect-video overflow-hidden bg-black">
+            <img src="img/feat_02_filtro_ocasiao.webp" alt="Filtro por Ocasião" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+          </div>
+          <div class="p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#FF4500]">02 · CLIMA DA NOITE</span>
+              <iconify-icon icon="lucide:sparkles" class="text-gray-400 text-lg"></iconify-icon>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-white">Filtro por Ocasião</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Selecione Encontro a dois, Churrasco, Esquenta com amigos ou Sem álcool para acertar o drink ideal.
+            </p>
+            <p class="text-xs text-gray-200 pt-1 border-t border-white/10">
+              <strong class="text-[#FF4500]">Na prática:</strong> Zero indecisão e elogio garantido de quem você está recebendo.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/50 transition-colors rounded-2xl overflow-hidden reveal">
+          <div class="relative aspect-video overflow-hidden bg-black">
+            <img src="img/feat_03_receitas_5_ingredientes.webp" alt="54 Receitas até 5 ingredientes" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+          </div>
+          <div class="p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#FF4500]">03 · SIMPLICIDADE</span>
+              <iconify-icon icon="lucide:cup-soda" class="text-gray-400 text-lg"></iconify-icon>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-white">54 Receitas (Até 5 Ingredientes)</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Medidas caseiras (colher, copo, ml) com ingredientes de supermercado comum e zero coqueteleira profissional.
+            </p>
+            <p class="text-xs text-gray-200 pt-1 border-t border-white/10">
+              <strong class="text-[#FF4500]">Na prática:</strong> Drinks equilibrados sem gosto forte de álcool puro, mesmo na 1ª tentativa.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/50 transition-colors rounded-2xl overflow-hidden reveal">
+          <div class="relative aspect-video overflow-hidden bg-black">
+            <img src="img/feat_04_comparativo_custo.webp" alt="Comparativo de Custo por Copo" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+          </div>
+          <div class="p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#FF4500]">04 · ECONOMIA REAL</span>
+              <iconify-icon icon="lucide:wallet" class="text-gray-400 text-lg"></iconify-icon>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-white">Comparativo de Custo por Copo</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Cada receita mostra o preço médio no bar comparado ao custo real por copo preparado em casa.
+            </p>
+            <p class="text-xs text-gray-200 pt-1 border-t border-white/10">
+              <strong class="text-[#FF4500]">Na prática:</strong> Você enxerga a economia de R$ 30+ por drink a cada rodada servida.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/50 transition-colors rounded-2xl overflow-hidden reveal">
+          <div class="relative aspect-video overflow-hidden bg-black">
+            <img src="img/feat_05_lista_compras.webp" alt="Lista de Compras Automática" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+          </div>
+          <div class="p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#FF4500]">05 · ORGANIZAÇÃO</span>
+              <iconify-icon icon="lucide:list-checks" class="text-gray-400 text-lg"></iconify-icon>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-white">Lista de Compras Automática</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Monte em 1 toque a lista exata de compras para o churrasco, jantar ou fim de semana com amigos.
+            </p>
+            <p class="text-xs text-gray-200 pt-1 border-t border-white/10">
+              <strong class="text-[#FF4500]">Na prática:</strong> Nunca mais esquecer o limão, a tônica ou o gelo no mercado.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/50 transition-colors rounded-2xl overflow-hidden reveal">
+          <div class="relative aspect-video overflow-hidden bg-black">
+            <img src="img/feat_06_modo_preparo_rapido.webp" alt="Modo Preparo Rápido" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+          </div>
+          <div class="p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#FF4500]">06 · TELA LIMPA</span>
+              <iconify-icon icon="lucide:zap" class="text-gray-400 text-lg"></iconify-icon>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-white">Modo Preparo Rápido</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Passo a passo em 3 etapas com leitura direta na tela do celular para usar no balcão da cozinha.
+            </p>
+            <p class="text-xs text-gray-200 pt-1 border-t border-white/10">
+              <strong class="text-[#FF4500]">Na prática:</strong> Menos tempo na pia e mais tempo curtindo com seus convidados.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Categorias (54 Drinks) -->
+      <div class="border-t border-white/10 pt-9">
+        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-center text-white mb-6 reveal">
+          As 6 Categorias Completas <span class="text-[#FF4500]">(54 Drinks no Total)</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 text-xs sm:text-sm">
+          <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/40 transition-colors rounded-2xl overflow-hidden reveal">
+            <div class="relative aspect-video overflow-hidden bg-black">
+              <img src="img/cat_01_classicos_bar.webp" alt="Clássicos de Bar Reimaginados" loading="lazy" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+            </div>
+            <div class="p-4 sm:p-5">
+              <span class="font-mono text-[11px] text-[#FF4500]">01 · 9 DRINKS</span>
+              <h4 class="font-serif font-semibold text-base text-white mt-1 mb-1.5">Clássicos de Bar Reimaginados</h4>
+              <p class="text-gray-400">Caipirinha com rapadura, Mojito Express, Moscow Mule sem caneca, Fitzgerald prático, Aperol Spritz e Negroni fácil.</p>
+            </div>
+          </div>
+
+          <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/40 transition-colors rounded-2xl overflow-hidden reveal">
+            <div class="relative aspect-video overflow-hidden bg-black">
+              <img src="img/cat_02_gin_refrescante.webp" alt="Drinks Refrescantes com Gin" loading="lazy" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+            </div>
+            <div class="p-4 sm:p-5">
+              <span class="font-mono text-[11px] text-[#FF4500]">02 · 9 DRINKS</span>
+              <h4 class="font-serif font-semibold text-base text-white mt-1 mb-1.5">Drinks Refrescantes com Gin</h4>
+              <p class="text-gray-400">Gin Tônica aromático, Gin com Melancia, Maracujá com manjericão, Pepino & Limão e opções leves para o calor.</p>
+            </div>
+          </div>
+
+          <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/40 transition-colors rounded-2xl overflow-hidden reveal">
+            <div class="relative aspect-video overflow-hidden bg-black">
+              <img src="img/cat_03_vodka_rum_tequila.webp" alt="Vodka, Rum e Tequila" loading="lazy" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+            </div>
+            <div class="p-4 sm:p-5">
+              <span class="font-mono text-[11px] text-[#FF4500]">03 · 9 DRINKS</span>
+              <h4 class="font-serif font-semibold text-base text-white mt-1 mb-1.5">Vodka, Rum e Tequila</h4>
+              <p class="text-gray-400">Cosmopolitan prático, Piña Colada de mercado, Margarita express, Tequila Sunrise e clássicos de festa.</p>
+            </div>
+          </div>
+
+          <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/40 transition-colors rounded-2xl overflow-hidden reveal">
+            <div class="relative aspect-video overflow-hidden bg-black">
+              <img src="img/cat_04_cremosos_sobremesa.webp" alt="Drinks Cremosos e Sobremesa" loading="lazy" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+            </div>
+            <div class="p-4 sm:p-5">
+              <span class="font-mono text-[11px] text-[#FF4500]">04 · 9 DRINKS</span>
+              <h4 class="font-serif font-semibold text-base text-white mt-1 mb-1.5">Drinks Cremosos e Sobremesa</h4>
+              <p class="text-gray-400">Espresso Martini caseiro no pote, Amarula/Chocolate cremoso, Morango cremoso, Paçoca cremosa e opções doces.</p>
+            </div>
+          </div>
+
+          <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/40 transition-colors rounded-2xl overflow-hidden reveal">
+            <div class="relative aspect-video overflow-hidden bg-black">
+              <img src="img/cat_05_mocktails_sem_alcool.webp" alt="Sem Álcool / Mocktails Sofisticados" loading="lazy" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+            </div>
+            <div class="p-4 sm:p-5">
+              <span class="font-mono text-[11px] text-[#FF4500]">05 · 9 DRINKS</span>
+              <h4 class="font-serif font-semibold text-base text-white mt-1 mb-1.5">Sem Álcool / Mocktails Sofisticados</h4>
+              <p class="text-gray-400">Mojito Zero, Piña Colada Virgem, Spritz cítrico sem álcool e Pink Lemonade para quem não bebe ou está dirigindo.</p>
+            </div>
+          </div>
+
+          <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/40 transition-colors rounded-2xl overflow-hidden reveal">
+            <div class="relative aspect-video overflow-hidden bg-black">
+              <img src="img/cat_06_jarrao_clericot.webp" alt="Drinks de Jarrão Clericot e Sangria" loading="lazy" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+            </div>
+            <div class="p-4 sm:p-5">
+              <span class="font-mono text-[11px] text-[#FF4500]">06 · 9 DRINKS</span>
+              <h4 class="font-serif font-semibold text-base text-white mt-1 mb-1.5">Drinks de Jarrão (6 a 10 Amigos)</h4>
+              <p class="text-gray-400">Clericot clássico, Sangria espanhola, Jarra de Gin Tônica e Ponche de Espumante para servir a galera de uma vez.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 7. BÔNUS EXCLUSIVOS (BATOM NO PORCO)                     -->
+  <!-- ======================================================== -->
+  <section id="bonus" class="py-10 sm:py-14 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-[#FF4500] block mb-2">INCLUSO NO ACESSO DE HOJE</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-white mb-2">
+          3 Bônus Práticos Para Você Não Errar Nada
+        </h2>
+        <p class="text-sm text-gray-400">
+          Liberados gratuitamente dentro do seu acesso ao App Bar de Bolso.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/40 transition-colors rounded-2xl overflow-hidden flex flex-col justify-between reveal">
+          <div>
+            <div class="relative aspect-video overflow-hidden bg-black">
+              <img src="img/bonus_01_medidas_caseiras.webp" alt="Guia de Medidas Caseiras Sem Dosador" loading="lazy" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+            </div>
+            <div class="p-5 pb-3">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-[11px] text-gray-400">BÔNUS 01</span>
+                <span class="font-mono text-[11px] bg-[#FF4500]/15 text-[#FF4500] px-2.5 py-0.5 rounded-full">GRÁTIS</span>
+              </div>
+              <h3 class="font-serif text-lg font-semibold text-white mb-2">Guia de Medidas Caseiras Sem Dosador</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                Conversão direta de ml para colher de sopa, copo americano e xícara. Você acerta o equilíbrio na primeira tentativa sem comprar acessórios.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-white/10 text-xs font-mono text-gray-400">
+            Valor avulso: <span class="line-through">R$ 10,00</span> → <strong class="text-white">R$ 0</strong>
+          </div>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/40 transition-colors rounded-2xl overflow-hidden flex flex-col justify-between reveal">
+          <div>
+            <div class="relative aspect-video overflow-hidden bg-black">
+              <img src="img/bonus_02_substituicoes.webp" alt="Guia de Substituições Inteligentes" loading="lazy" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+            </div>
+            <div class="p-5 pb-3">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-[11px] text-gray-400">BÔNUS 02</span>
+                <span class="font-mono text-[11px] bg-[#FF4500]/15 text-[#FF4500] px-2.5 py-0.5 rounded-full">GRÁTIS</span>
+              </div>
+              <h3 class="font-serif text-lg font-semibold text-white mb-2">Guia de Substituições Inteligentes</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                Faltou limão siciliano, tônica ou algum item? Veja a troca exata usando ingredientes comuns sem estragar o sabor do drink.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-white/10 text-xs font-mono text-gray-400">
+            Valor avulso: <span class="line-through">R$ 12,00</span> → <strong class="text-white">R$ 0</strong>
+          </div>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/40 transition-colors rounded-2xl overflow-hidden flex flex-col justify-between reveal">
+          <div>
+            <div class="relative aspect-video overflow-hidden bg-black">
+              <img src="img/bonus_03_checklist_anfitriao.webp" alt="Checklist do Anfitrião Express" loading="lazy" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111111] to-transparent"></div>
+            </div>
+            <div class="p-5 pb-3">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-[11px] text-gray-400">BÔNUS 03</span>
+                <span class="font-mono text-[11px] bg-[#FF4500]/15 text-[#FF4500] px-2.5 py-0.5 rounded-full">GRÁTIS</span>
+              </div>
+              <h3 class="font-serif text-lg font-semibold text-white mb-2">Checklist do Anfitrião Express</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                Conta pronta de quanto gelo, copos e bases comprar para 2, 6 ou 12 pessoas sem faltar bebida no meio da noite.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-white/10 text-xs font-mono text-gray-400">
+            Valor avulso: <span class="line-through">R$ 9,00</span> → <strong class="text-white">R$ 0</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 8. QUEBRA DAS 3 CRENÇAS FALSAS (EXPERT SECRETS)          -->
+  <!-- ======================================================== -->
+  <section id="crencas" class="py-10 sm:py-12 border-b border-white/10 bg-[#0a0a0a]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-7 reveal">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-[#FF4500] block mb-2">ANTES DE GARANTIR O SEU</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+          As 3 Dúvidas Que Todo Mundo Tem (E Por Que Funciona Hoje)
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <div class="bg-[#111111] border border-white/10 rounded-2xl p-5 reveal">
+          <span class="font-mono text-[11px] text-[#FF4500] uppercase block mb-1">01 · O VEÍCULO</span>
+          <h3 class="font-serif font-semibold text-base text-white mb-2">“Preciso de coqueteleira ou bebida cara?”</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Não. Todas as 54 receitas foram testadas para preparo direto no copo, jarra ou pote com tampa, usando medidas caseiras e itens de mercado.
+          </p>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 rounded-2xl p-5 reveal">
+          <span class="font-mono text-[11px] text-[#FF4500] uppercase block mb-1">02 · HABILIDADE</span>
+          <h3 class="font-serif font-semibold text-base text-white mb-2">“Nunca fiz drink, e se eu errar a mão?”</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            O Modo Preparo Rápido funciona como um GPS de 3 passos em tela limpa. Basta seguir a ordem e a medida em colher ou copo.
+          </p>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 rounded-2xl p-5 reveal">
+          <span class="font-mono text-[11px] text-[#FF4500] uppercase block mb-1">03 · TEMPO E CUSTO</span>
+          <h3 class="font-serif font-semibold text-base text-white mb-2">“Vai sair caro ou tomar a noite toda?”</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Cada copo custa de R$ 5 a R$ 10 e fica pronto em até 3 minutos. E com os drinks de jarrão, você serve até 10 amigos de uma só vez.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 9. PROVA SOCIAL REAL (PRINTS DE WHATSAPP NO CARROSSEL)   -->
+  <!-- ======================================================== -->
+  <section id="depoimentos" class="py-10 sm:py-14 border-b border-white/10 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mb-7 text-center reveal">
+      <span class="text-[11px] font-mono uppercase tracking-widest text-[#FF4500] block mb-2">QUEM JÁ USA NA COZINHA</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+        Prints reais de quem já prepara em casa
+      </h2>
+      <p class="text-xs sm:text-sm text-gray-400 mt-1.5">
+        Conversas reais no WhatsApp de quem testou o app no fim de semana, churrasco ou encontro a dois.
+      </p>
+    </div>
+
+    <div class="relative w-full overflow-hidden py-2">
+      <!-- Gradientes sutis nas bordas -->
+      <div class="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#050505] to-transparent z-10"></div>
+      <div class="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#050505] to-transparent z-10"></div>
+
+      <div class="animate-marquee gap-4 sm:gap-5 px-4">
+        <!-- === GRUPO 1 (1 a 6) === -->
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_01.webp" alt="WhatsApp Lucas Mendes São Paulo" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Lucas Mendes — São Paulo, SP</span>
+            <span class="text-[11px] text-[#FF4500]">Espresso Martini no pote por ~R$ 7</span>
+          </div>
+        </div>
+
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_02.webp" alt="WhatsApp Fernanda Ribeiro Belo Horizonte" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Fernanda Ribeiro — Belo Horizonte, MG</span>
+            <span class="text-[11px] text-[#FF4500]">Filtro da geladeira salvou o churrasco</span>
+          </div>
+        </div>
+
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_03.webp" alt="WhatsApp Rafael Costa Rio de Janeiro" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Rafael Costa — Rio de Janeiro, RJ</span>
+            <span class="text-[11px] text-[#FF4500]">6 drinks em casa por menos de R$ 40</span>
+          </div>
+        </div>
+
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_04.webp" alt="WhatsApp Camila Tavares Curitiba" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Camila Tavares — Curitiba, PR</span>
+            <span class="text-[11px] text-[#FF4500]">Mocktails sem álcool para receber visitas</span>
+          </div>
+        </div>
+
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_05.webp" alt="WhatsApp Thiago Almeida Campinas" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Thiago Almeida — Campinas, SP</span>
+            <span class="text-[11px] text-[#FF4500]">Medidas na colher e copo sem erro</span>
+          </div>
+        </div>
+
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_06.webp" alt="WhatsApp Juliana Martins Porto Alegre" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Juliana Martins — Porto Alegre, RS</span>
+            <span class="text-[11px] text-[#FF4500]">Jarra de Clericot para 8 pessoas</span>
+          </div>
+        </div>
+
+        <!-- === GRUPO 2 (CLONE PARA LOOP INFINITO CONTÍNUO) === -->
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_01.webp" alt="WhatsApp Lucas Mendes São Paulo" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Lucas Mendes — São Paulo, SP</span>
+            <span class="text-[11px] text-[#FF4500]">Espresso Martini no pote por ~R$ 7</span>
+          </div>
+        </div>
+
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_02.webp" alt="WhatsApp Fernanda Ribeiro Belo Horizonte" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Fernanda Ribeiro — Belo Horizonte, MG</span>
+            <span class="text-[11px] text-[#FF4500]">Filtro da geladeira salvou o churrasco</span>
+          </div>
+        </div>
+
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_03.webp" alt="WhatsApp Rafael Costa Rio de Janeiro" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Rafael Costa — Rio de Janeiro, RJ</span>
+            <span class="text-[11px] text-[#FF4500]">6 drinks em casa por menos de R$ 40</span>
+          </div>
+        </div>
+
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_04.webp" alt="WhatsApp Camila Tavares Curitiba" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Camila Tavares — Curitiba, PR</span>
+            <span class="text-[11px] text-[#FF4500]">Mocktails sem álcool para receber visitas</span>
+          </div>
+        </div>
+
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_05.webp" alt="WhatsApp Thiago Almeida Campinas" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Thiago Almeida — Campinas, SP</span>
+            <span class="text-[11px] text-[#FF4500]">Medidas na colher e copo sem erro</span>
+          </div>
+        </div>
+
+        <div class="w-[260px] sm:w-[290px] flex-shrink-0 bg-[#111111] border border-white/10 rounded-3xl p-2.5 flex flex-col">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0b141a]">
+            <img src="img/depoimento_wa_06.webp" alt="WhatsApp Juliana Martins Porto Alegre" class="w-full h-auto block" loading="lazy" decoding="async" />
+          </div>
+          <div class="pt-2.5 pb-1 px-1 text-center">
+            <span class="text-xs font-semibold text-white block">Juliana Martins — Porto Alegre, RS</span>
+            <span class="text-[11px] text-[#FF4500]">Jarra de Clericot para 8 pessoas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 10. THE STACK SLIDE + 3 PLANOS (19,90 / 29,90 / 39,90)   -->
+  <!-- ======================================================== -->
+  <section id="oferta" class="py-12 sm:py-16 border-b border-white/10 bg-[#0a0a0a] relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-[#FF4500] block mb-2">PAGAMENTO ÚNICO · SEM MENSALIDADES</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mb-2">
+          Escolha seu plano de acesso imediato
+        </h2>
+        <p class="text-sm sm:text-base text-gray-400">
+          Entrega instantânea por e-mail e WhatsApp logo após a confirmação.
+        </p>
+      </div>
+
+      <!-- THE VALUE STACK (RUSSELL BRUNSON STACK SLIDE) -->
+      <div class="max-w-3xl mx-auto bg-[#111111] border border-white/15 rounded-3xl p-6 sm:p-8 mb-8 reveal">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-[#FF4500] block">RESUMO DO PACK COMPLETO VIP</span>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-white">Tudo o que você desbloqueia hoje</h3>
+          </div>
+          <span class="hidden sm:inline-block font-mono text-xs bg-[#FF4500]/15 text-[#FF4500] border border-[#FF4500]/30 px-3 py-1 rounded-full">
+            Economia real &gt; 41%
+          </span>
+        </div>
+
+        <ul class="space-y-2.5 text-xs sm:text-sm border-b border-white/10 pb-5 mb-5">
+          <li class="flex items-center justify-between gap-3">
+            <span class="flex items-center gap-2.5 text-gray-200"><iconify-icon icon="lucide:check-circle-2" class="text-[#FF4500] text-base flex-shrink-0"></iconify-icon> App Web Interativo Bar de Bolso (iOS e Android)</span>
+            <span class="font-mono text-gray-400 line-through flex-shrink-0">R$ 17,00</span>
+          </li>
+          <li class="flex items-center justify-between gap-3">
+            <span class="flex items-center gap-2.5 text-gray-200"><iconify-icon icon="lucide:check-circle-2" class="text-[#FF4500] text-base flex-shrink-0"></iconify-icon> 54 Receitas Padronizadas em 6 Categorias (Até 5 Ingredientes)</span>
+            <span class="font-mono text-gray-400 line-through flex-shrink-0">R$ 20,00</span>
+          </li>
+          <li class="flex items-center justify-between gap-3">
+            <span class="flex items-center gap-2.5 text-gray-200"><iconify-icon icon="lucide:check-circle-2" class="text-[#FF4500] text-base flex-shrink-0"></iconify-icon> Filtro Geladeira + Ocasião + Lista Automática + Comparativo de Custo</span>
+            <span class="font-mono text-[#FF4500] flex-shrink-0">Incluso</span>
+          </li>
+          <li class="flex items-center justify-between gap-3">
+            <span class="flex items-center gap-2.5 text-gray-200"><iconify-icon icon="lucide:gift" class="text-[#FF4500] text-base flex-shrink-0"></iconify-icon> Bônus 1: Guia de Medidas Caseiras Sem Dosador</span>
+            <span class="font-mono text-gray-400 line-through flex-shrink-0">R$ 10,00</span>
+          </li>
+          <li class="flex items-center justify-between gap-3">
+            <span class="flex items-center gap-2.5 text-gray-200"><iconify-icon icon="lucide:gift" class="text-[#FF4500] text-base flex-shrink-0"></iconify-icon> Bônus 2: Guia Rápido de Substituições Inteligentes</span>
+            <span class="font-mono text-gray-400 line-through flex-shrink-0">R$ 12,00</span>
+          </li>
+          <li class="flex items-center justify-between gap-3">
+            <span class="flex items-center gap-2.5 text-gray-200"><iconify-icon icon="lucide:gift" class="text-[#FF4500] text-base flex-shrink-0"></iconify-icon> Bônus 3: Checklist do Anfitrião Express</span>
+            <span class="font-mono text-gray-400 line-through flex-shrink-0">R$ 9,00</span>
+          </li>
+        </ul>
+
+        <!-- Ancoragem Total -->
+        <div class="bg-[#050505] border border-white/10 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div>
+            <div class="text-xs font-mono text-gray-400">
+              Valor real acumulado: <span class="line-through">R$ 68,00</span>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-white mt-0.5">
+              Pack Completo VIP hoje: <span class="text-[#FF4500] font-serif text-xl sm:text-2xl font-bold">R$ 39,90</span>
+            </div>
+            <div class="text-[11px] text-gray-400">
+              (Ou comece hoje no Plano Start por apenas <strong class="text-white">R$ 19,90</strong>)
+            </div>
+          </div>
+          <a href="#pack-vip" class="btn-accent text-xs sm:text-sm font-semibold px-5 py-3 rounded-full whitespace-nowrap inline-flex items-center gap-2 flex-shrink-0">
+            <span>Ver Opções Abaixo</span>
+            <iconify-icon icon="lucide:arrow-down" class="text-sm"></iconify-icon>
+          </a>
+        </div>
+
+        <!-- Fechamento "Se tudo o que isso fizesse..." -->
+        <div class="mt-4 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] sm:text-xs text-gray-300 leading-relaxed">
+          <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3">
+            <strong class="text-[#FF4500] block mb-0.5">Se tudo o que isso fizesse...</strong>
+            fosse evitar que você pague R$ 45 em um único drink fora hoje à noite, já teria se pagado.
+          </div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3">
+            <strong class="text-[#FF4500] block mb-0.5">Se tudo o que isso fizesse...</strong>
+            fosse salvar um encontro ou churrasco em 3 minutos com o que já tem na geladeira, já valeria.
+          </div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3">
+            <strong class="text-[#FF4500] block mb-0.5">Menos que 1 drink no bar:</strong>
+            por R$ 39,90 (ou a partir de R$ 19,90), você tem o repertório vitalício no bolso.
+          </div>
+        </div>
+      </div>
+
+      <!-- OS 3 PLANOS DE PREÇO (MOBILE-FIRST: VIP 1º NO MOBILE / CENTRO NO DESKTOP) -->
+      <div id="planos" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch scroll-mt-24">
+
+        <!-- PLANO 1: START / GUIA RÁPIDO (R$ 19,90) -->
+        <div class="bg-[#111111] border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between order-3 lg:order-1 reveal">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400 block mb-1">PLANO 01 · START</span>
+            <h3 class="font-serif text-2xl font-semibold text-white mb-1">Guia Rápido: 18 Drinks</h3>
+            <p class="text-xs text-gray-400 mb-5">Para começar hoje gastando menos de R$ 20 com os clássicos essenciais em PDF.</p>
+
+            <div class="mb-5 pb-5 border-b border-white/10">
+              <span class="text-xs font-mono text-gray-500 line-through">De R$ 29,90</span>
+              <div class="font-serif text-4xl font-bold text-white mt-0.5">
+                R$ 19<span class="text-xl text-gray-300">,90</span>
+              </div>
+              <span class="text-[11px] text-gray-400 block mt-1">Pagamento único · Download em PDF</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-gray-200 mb-7">
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span><strong>18 Receitas Padronizadas</strong> (Clássicos de Bar + Drinks com Gin)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span>Máx. 5 ingredientes de mercado &amp; medidas caseiras</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span>Preparo em até 3 minutos (zero coqueteleira)</span>
+              </li>
+              <li class="flex items-start gap-2 text-gray-500">
+                <iconify-icon icon="lucide:x" class="text-gray-600 text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span class="line-through">Sem as outras 36 receitas (Cremosos, Mocktails e Jarrão)</span>
+              </li>
+              <li class="flex items-start gap-2 text-gray-500">
+                <iconify-icon icon="lucide:x" class="text-gray-600 text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span class="line-through">Sem App Web Interativo (Filtro de Geladeira &amp; Lista)</span>
+              </li>
+              <li class="flex items-start gap-2 text-gray-500">
+                <iconify-icon icon="lucide:x" class="text-gray-600 text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span class="line-through">Sem os 3 Bônus Práticos</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- LINK REAL DO CHECKOUT PKATA — PLANO START R$ 19,90 -->
+          <a href="https://www.pkata.online/checkout/90e83ee6-5657-4e68-a51c-bdbdb05ef6db" id="btn-checkout-start" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-full border border-white/20 hover:border-[#FF4500] bg-white/5 hover:bg-white/10 text-white text-xs sm:text-sm font-semibold text-center transition-colors block">
+            Escolher Plano Start — R$ 19,90
+          </a>
+        </div>
+
+        <!-- PLANO 2: COMPLETO DIGITAL (R$ 29,90) -->
+        <div class="bg-[#111111] border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between order-2 lg:order-3 reveal">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-gray-400 block mb-1">PLANO 02 · DIGITAL</span>
+            <h3 class="font-serif text-2xl font-semibold text-white mb-1">Guia Completo: 54 Drinks</h3>
+            <p class="text-xs text-gray-400 mb-5">Todo o repertório das 6 categorias em PDF completo para consultar no celular.</p>
+
+            <div class="mb-5 pb-5 border-b border-white/10">
+              <span class="text-xs font-mono text-gray-500 line-through">De R$ 47,00</span>
+              <div class="font-serif text-4xl font-bold text-white mt-0.5">
+                R$ 29<span class="text-xl text-gray-300">,90</span>
+              </div>
+              <span class="text-[11px] text-gray-400 block mt-1">Pagamento único · PDF Completo</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-gray-200 mb-6">
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span><strong>Tudo do Plano Start</strong> (18 drinks iniciais)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span><strong>Todas as 54 Receitas nas 6 Categorias</strong> (inclui Cremosos, Mocktails Sem Álcool e Jarrão)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span>Comparativo de custo (Bar vs. Casa) em cada receita</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span>Tabela de medidas caseiras (colher, copo e ml)</span>
+              </li>
+              <li class="flex items-start gap-2 text-gray-500">
+                <iconify-icon icon="lucide:x" class="text-gray-600 text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span class="line-through">Sem App Web Interativo (Filtro de Geladeira, Ocasião &amp; Lista Automática)</span>
+              </li>
+              <li class="flex items-start gap-2 text-gray-500">
+                <iconify-icon icon="lucide:x" class="text-gray-600 text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span class="line-through">Sem os 3 Bônus Práticos</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-[11px] text-[#ffe0e0] bg-[#FF4500]/10 border border-[#FF4500]/25 rounded-xl px-3 py-2 mb-3 text-center">
+              💡 Por apenas <strong>R$ 10,00 a mais</strong> você leva o App Web + 3 Bônus
+            </p>
+            <!-- LINK REAL DO CHECKOUT PKATA — GUIA COMPLETO R$ 29,90 -->
+            <a href="https://www.pkata.online/checkout/74d68124-a780-41bb-bfb9-060f7be499f9" id="btn-checkout-digital" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-full border border-white/20 hover:border-[#FF4500] bg-white/5 hover:bg-white/10 text-white text-xs sm:text-sm font-semibold text-center transition-colors block">
+              Escolher Guia Completo — R$ 29,90
+            </a>
+          </div>
+        </div>
+
+        <!-- PLANO 3: PACK ANFITRIÃO VIP (R$ 39,90 - DESTACADO) -->
+        <div id="pack-vip" class="bg-[#111111] border-2 border-[#FF4500] rounded-3xl p-7 sm:p-8 flex flex-col justify-between order-1 lg:order-2 relative shadow-[0_20px_70px_rgba(255,69,0,0.18)] scroll-mt-24 reveal">
+          <div class="absolute -top-3.5 right-6 bg-[#FF4500] text-white text-[11px] font-mono font-bold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-md">
+            ⭐ MAIS VENDIDO · VIP
+          </div>
+
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-[#FF4500] block mb-1">OFERTA COMPLETA · APP WEB</span>
+            <h3 class="font-serif text-2xl font-semibold text-white mb-1">Pack Anfitrião Pro</h3>
+            <p class="text-xs text-gray-300 mb-5">O Aplicativo Web Interativo completo no celular + 54 drinks + todos os bônus.</p>
+
+            <div class="mb-5 pb-5 border-b border-white/10">
+              <span class="text-xs font-mono text-gray-400 line-through">De R$ 68,00</span>
+              <div class="font-serif text-5xl font-bold text-white mt-0.5">
+                R$ 39<span class="text-2xl text-[#FF4500]">,90</span>
+              </div>
+              <span class="text-[11px] text-[#ffe0e0] block mt-1">Pagamento único · Acesso vitalício no celular</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-gray-100 mb-7">
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span><strong>App Web Interativo Bar de Bolso</strong> (abre no celular iOS/Android)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span><strong>Filtro "O que eu tenho na geladeira"</strong> + Filtro por Ocasião</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span><strong>Modo Preparo Rápido</strong> (3 passos em tela limpa) + Lista Automática</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span><strong>Todas as 54 Receitas nas 6 Categorias</strong> + PDF de Backup</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:gift" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span><strong>BÔNUS 1:</strong> Guia de Medidas Caseiras Sem Dosador</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:gift" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span><strong>BÔNUS 2:</strong> Guia Rápido de Substituições Inteligentes</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:gift" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span><strong>BÔNUS 3:</strong> Checklist do Anfitrião Express</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <iconify-icon icon="lucide:check" class="text-[#FF4500] text-base flex-shrink-0 mt-0.5"></iconify-icon>
+                <span>Acesso vitalício + atualizações futuras incluídas</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <!-- LINK REAL DO CHECKOUT PKATA — PACK ANFITRIÃO PRO VIP R$ 39,90 -->
+            <a href="https://www.pkata.online/checkout/7938b027-f728-43e5-a05c-e3b1999fc561" id="btn-checkout-vip" target="_blank" rel="noopener noreferrer" class="btn-dynamic-cta w-full py-4 px-6 rounded-full font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 text-center">
+              <span>QUERO O PACK COMPLETO — R$ 39,90</span>
+              <iconify-icon icon="lucide:arrow-right" class="text-lg"></iconify-icon>
+            </a>
+            <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-gray-400 pt-3">
+              <span class="inline-flex items-center gap-1"><iconify-icon icon="lucide:qr-code" class="text-[#FF4500]"></iconify-icon> Pix Imediato</span>
+              <span>•</span>
+              <span class="inline-flex items-center gap-1"><iconify-icon icon="lucide:credit-card" class="text-[#FF4500]"></iconify-icon> Cartão</span>
+              <span>•</span>
+              <span class="inline-flex items-center gap-1"><iconify-icon icon="lucide:lock" class="text-[#FF4500]"></iconify-icon> Compra Segura</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 11. FECHAMENTO: OS DOIS CAMINHOS                         -->
+  <!-- ======================================================== -->
+  <section id="dois-caminhos" class="py-10 sm:py-14 border-b border-white/10 bg-[#0a0a0a]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-7 reveal">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-[#FF4500] block mb-2">SUA DECISÃO AGORA</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-white">
+          Você tem dois caminhos a partir daqui
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-[#111111] border border-white/10 rounded-2xl p-6 space-y-3 reveal">
+          <span class="font-mono text-xs text-gray-400 uppercase">CAMINHO 01 · CONTINUAR IGUAL</span>
+          <h3 class="font-serif text-xl font-semibold text-gray-200">Seguir no improviso</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-gray-400">
+            <li>• Pagar R$ 35 a R$ 55 por um único drink no bar</li>
+            <li>• Servir sempre o básico sem graça quando recebe amigos</li>
+            <li>• Travar em receitas longas cheias de ingredientes caros</li>
+          </ul>
+        </div>
+
+        <div class="bg-[#111111] border border-[#FF4500]/50 rounded-2xl p-6 space-y-3 reveal">
+          <span class="font-mono text-xs text-[#FF4500] uppercase">CAMINHO 02 · ESCOLHA INTELIGENTE</span>
+          <h3 class="font-serif text-xl font-semibold text-white">Ter o App Bar de Bolso</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+            <li>• Preparar drinks de R$ 45 gastando R$ 5 a R$ 10 por copo</li>
+            <li>• Impressionar em encontros, churrascos e jantares em 3 min</li>
+            <li>• Investimento único a partir de R$ 19,90 (ou R$ 39,90 no Pack VIP completo)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 13. FAQ — QUEBRA DE OBJEÇÕES                             -->
+  <!-- ======================================================== -->
+  <section id="faq" class="py-10 sm:py-14 border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-7 reveal">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-[#FF4500] block mb-2">DÚVIDAS FREQUENTES</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+          Perguntas Rápidas
+        </h2>
+      </div>
+
+      <div class="space-y-3 reveal">
+        <div class="faq-item bg-[#111111] border border-white/10 rounded-2xl">
+          <button type="button" class="faq-trigger w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4">
+            <span class="font-medium text-sm sm:text-base text-white">Como eu acesso o App depois de comprar?</span>
+            <iconify-icon icon="lucide:plus" class="faq-icon text-lg text-gray-400 transition-transform flex-shrink-0"></iconify-icon>
+          </button>
+          <div class="faq-content px-4 sm:px-5">
+            <p class="pb-4 text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Assim que o pagamento for confirmado, você recebe o link direto de acesso por e-mail e WhatsApp. É um Aplicativo Web Interativo: abre direto no navegador do seu celular (iPhone ou Android), sem ocupar memória nem depender de loja de aplicativos.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-[#111111] border border-white/10 rounded-2xl">
+          <button type="button" class="faq-trigger w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4">
+            <span class="font-medium text-sm sm:text-base text-white">Eu realmente não preciso de coqueteleira nem dosador?</span>
+            <iconify-icon icon="lucide:plus" class="faq-icon text-lg text-gray-400 transition-transform flex-shrink-0"></iconify-icon>
+          </button>
+          <div class="faq-content px-4 sm:px-5">
+            <p class="pb-4 text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Não. Todas as 54 receitas foram adaptadas para preparo direto no copo, jarra ou pote com tampa, usando medidas caseiras (colher de sopa, copo americano e ml).
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-[#111111] border border-white/10 rounded-2xl">
+          <button type="button" class="faq-trigger w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4">
+            <span class="font-medium text-sm sm:text-base text-white">Os ingredientes são fáceis de encontrar?</span>
+            <iconify-icon icon="lucide:plus" class="faq-icon text-lg text-gray-400 transition-transform flex-shrink-0"></iconify-icon>
+          </button>
+          <div class="faq-content px-4 sm:px-5">
+            <p class="pb-4 text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Sim. Cada receita leva no máximo 5 ingredientes comuns de supermercado (frutas frescas, tônica, gelo, açúcar, leite condensado, destilados populares).
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-[#111111] border border-white/10 rounded-2xl">
+          <button type="button" class="faq-trigger w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4">
+            <span class="font-medium text-sm sm:text-base text-white">Tem drinks sem álcool?</span>
+            <iconify-icon icon="lucide:plus" class="faq-icon text-lg text-gray-400 transition-transform flex-shrink-0"></iconify-icon>
+          </button>
+          <div class="faq-content px-4 sm:px-5">
+            <p class="pb-4 text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Sim! Há uma categoria inteira com 9 Mocktails sofisticados sem álcool, além do filtro específico por ocasião "Sem álcool".
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-[#111111] border border-white/10 rounded-2xl">
+          <button type="button" class="faq-trigger w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4">
+            <span class="font-medium text-sm sm:text-base text-white">Os planos são pagamento único ou mensalidade?</span>
+            <iconify-icon icon="lucide:plus" class="faq-icon text-lg text-gray-400 transition-transform flex-shrink-0"></iconify-icon>
+          </button>
+          <div class="faq-content px-4 sm:px-5">
+            <p class="pb-4 text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Pagamento único! Você escolhe o seu plano (R$ 19,90, R$ 29,90 ou R$ 39,90), paga uma única vez no Pix ou Cartão e tem acesso liberado sem nenhuma mensalidade.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 14. TRIPLE P.S. + FOOTER CLEAN                           -->
+  <!-- ======================================================== -->
+  <section id="ps" class="py-10 sm:py-12 bg-[#0a0a0a] border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-3 text-xs sm:text-sm text-gray-300 reveal">
+      <p><strong class="text-[#FF4500] font-mono">P.S. 1 (ROI Imediato):</strong> Um drink médio no bar custa R$ 40 a R$ 50. Fazendo apenas 1 drink em casa hoje à noite gastando R$ 6, o aplicativo já se pagou.</p>
+      <p><strong class="text-[#FF4500] font-mono">P.S. 2 (Praticidade Total):</strong> Nada de coqueteleira cara ou ingredientes difíceis — todas as 54 receitas usam medidas caseiras e itens de supermercado.</p>
+      <p><strong class="text-[#FF4500] font-mono">P.S. 3 (Condição Atual):</strong> Os valores promocionais (a partir de R$ 19,90, ou R$ 39,90 no Pack Anfitrião Pro com os 3 bônus inclusos) fazem parte da condição atual de lançamento. Clique abaixo para escolher o seu plano.</p>
+      <div class="pt-3 text-center">
+        <a href="#planos" class="btn-accent px-7 py-3.5 rounded-full font-semibold text-sm inline-flex items-center gap-2">
+          <span>ESCOLHER MEU PLANO AGORA</span>
+          <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 bg-[#050505] relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
+      <p class="text-xs sm:text-sm text-gray-300 font-medium">
+        Contato de suporte: <a href="mailto:pkataonline@gmail.com" class="text-[#FF4500] hover:underline font-semibold">pkataonline@gmail.com</a>
+      </p>
+      <p class="text-[11px] sm:text-xs text-gray-500 leading-relaxed max-w-2xl mx-auto">
+        © 2026 App Bar de Bolso. Todos os direitos reservados. Este produto digital é destinado ao entretenimento e ao preparo prático de drinks caseiros. Os resultados e a economia dependem da execução das receitas e escolhas de ingredientes de cada usuário. Proibido para menores de 18 anos — se beber, não dirija.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // 1. Timer de Urgência Resiliente (sessionStorage)
+    (function initUrgencyTimer() {
+      var defaultSeconds = 14 * 60 + 52;
+      var remaining = defaultSeconds;
+      try {
+        var saved = sessionStorage.getItem("bardebolso_urgency_seconds");
+        if (saved) {
+          var val = parseInt(saved, 10);
+          if (!isNaN(val) && val > 0) remaining = val;
+        }
+      } catch (e) {}
+
+      function tick() {
+        var el = document.getElementById("countdown-timer");
+        if (el) {
+          var m = Math.floor(remaining / 60);
+          var s = remaining % 60;
+          el.textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+        }
+        remaining = remaining <= 0 ? 15 * 60 : remaining - 1;
+        try {
+          sessionStorage.setItem("bardebolso_urgency_seconds", remaining);
+        } catch (e) {}
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // 2. Scroll Reveal (Intersection Observer)
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    // 3. FAQ Accordion
+    document.querySelectorAll(".faq-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      });
+    });
+  </script>
+</body>
+</html>

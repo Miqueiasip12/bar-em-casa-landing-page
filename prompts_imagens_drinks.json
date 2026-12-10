@@ -1,0 +1,139 @@
+{
+  "project": "App Bar de Bolso — 50+ Drinks com até 5 Ingredientes",
+  "version": "2026.1",
+  "style_bible": {
+    "aesthetic": "Dark Editorial Home-Bar Photography (matches #050505 obsidian background, #111111 cards, #FF4500 warm burnt-orange accents)",
+    "camera": "Full-frame 35mm DSLR, 50mm f/1.8 lens, natural shallow depth of field, authentic optical bokeh, subtle natural sensor grain",
+    "surface": "Matte dark charcoal slate / honed black granite kitchen countertop with subtle natural stone texture",
+    "lighting": "Low-key moody evening ambient light, warm amber-orange tungsten rim light (2800K) illuminating ice cubes, liquid translucency and glass condensation",
+    "realism_rules": [
+      "Real home glassware (ordinary tumblers, highball glasses, mason jars, glass pitchers — no flashy molecular mixology)",
+      "Real home-freezer ice cubes with natural imperfections and subtle condensation droplets",
+      "Fresh, slightly imperfect hand-cut supermarket fruits (Tahiti lime, passionfruit, strawberry, watermelon, orange)",
+      "Zero text, zero watermarks, zero logos, zero CGI splashes, zero plastic gloss"
+    ],
+    "aspect_ratio": "16:9"
+  },
+  "images": [
+    {
+      "id": "cat_01_classicos_bar",
+      "section": "categorias",
+      "title": "Clássicos de Bar Reimaginados",
+      "filename_webp": "cat_01_classicos_bar.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Photorealistic editorial cocktail photography, shot on 50mm f/1.8 lens. A classic Moscow Mule served in a clear heavy-bottomed glass tumbler (no copper mug) topped with airy fresh ginger foam, a charred lime wheel, and crushed home-freezer ice, resting on a matte dark charcoal slate kitchen counter. Next to it in soft focus, a bright orange Aperol Spritz in a simple wine glass with a fresh orange slice. Moody low-key evening lighting with warm amber-orange tungsten rim light glowing through the ice and citrus, subtle natural condensation droplets on the glass, authentic home-bar atmosphere, zero text, zero CGI."
+    },
+    {
+      "id": "cat_02_gin_refrescante",
+      "section": "categorias",
+      "title": "Drinks Refrescantes com Gin",
+      "filename_webp": "cat_02_gin_refrescante.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Photorealistic editorial cocktail photography, shot on 50mm f/1.8 lens. A crisp homemade Gin and Tonic in a large clear balloon glass filled with gleaming ice cubes, golden passionfruit pulp with black seeds, fresh green basil leaves, and thin cucumber ribbons, resting on a matte black granite kitchen countertop. Subtle effervescent bubbles rising through the crystal-clear liquid. Moody dark evening background, warm amber-orange side rim light catching the condensation on the glass and vibrant passionfruit tones, realistic natural imperfections, zero text, zero artificial glow."
+    },
+    {
+      "id": "cat_03_vodka_rum_tequila",
+      "section": "categorias",
+      "title": "Vodka, Rum e Tequila",
+      "filename_webp": "cat_03_vodka_rum_tequila.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Natural candid smartphone-style DSLR food photography in a real Brazilian home kitchen, shot on 50mm f/1.8 lens. A tall clear highball glass of Tequila Sunrise with ice cubes and a half orange slice submerged inside the ice (NOT balanced on the glass rim), resting on a dark Brazilian São Gabriel granite kitchen counter. Beside it, a classic Piña Colada in a simple clear glass with a small pineapple wedge resting flat on a wooden cutting board. Warm evening Brazilian kitchen ambient light, soft kitchen tiles in background, zero barman tools, zero cocktail shaker, zero floating fruit, completely natural and authentic, zero text."
+    },
+    {
+      "id": "cat_04_cremosos_sobremesa",
+      "section": "categorias",
+      "title": "Drinks Cremosos e Sobremesa",
+      "filename_webp": "cat_04_cremosos_sobremesa.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Natural candid DSLR food photography in a real Brazilian home kitchen, shot on 50mm f/1.8 lens. A homemade Espresso Martini served in a simple short clear glass with a natural coffee crema foam and three coffee beans on top, resting on a dark Brazilian black granite kitchen counter next to a closed glass mason jar used to shake it at home. Beside it in soft focus, a creamy chocolate-and-condensed-milk cocktail in a simple glass. Warm cozy home kitchen lighting, NO cocktail shaker, NO metal jigger, NO barman tools anywhere in frame, authentic Brazilian home atmosphere, zero text."
+    },
+    {
+      "id": "cat_05_mocktails_sem_alcool",
+      "section": "categorias",
+      "title": "Sem Álcool / Mocktails Sofisticados",
+      "filename_webp": "cat_05_mocktails_sem_alcool.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Photorealistic editorial beverage photography, shot on 50mm f/1.8 lens. Two sophisticated alcohol-free mocktails on a dark matte black granite countertop: a sparkling Virgin Pink Lemonade with crushed red berries and a fresh lemon wheel in a tall clear glass, alongside a refreshing Zero Mojito muddled with fresh green mint leaves, lime wedges, and sparkling water bubbles. Moody dark evening backdrop, warm amber-orange backlight illuminating the fizzy bubbles, ice facets, and wet condensation, completely natural and appetizing, zero text."
+    },
+    {
+      "id": "cat_06_jarrão_clericot_sangria",
+      "section": "categorias",
+      "title": "Drinks de Jarrão (6 a 10 Amigos)",
+      "filename_webp": "cat_06_jarrao_clericot.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Natural candid DSLR lifestyle photography on a Brazilian apartment balcony table (varanda gourmet), shot on 50mm f/1.8 lens. A large everyday clear glass pitcher filled with homemade Clericot loaded with ice, sliced strawberries, orange wheels, and green apple cubes inside the pitcher, next to two casual filled glasses on a dark stone counter. Soft warm evening apartment kitchen background with natural bokeh, no people posing, authentic Brazilian weekend gathering with friends, zero text, zero clipping."
+    },
+    {
+      "id": "feat_01_filtro_geladeira",
+      "section": "funcionalidades",
+      "title": "Filtro O que eu tenho na geladeira",
+      "filename_webp": "feat_01_filtro_geladeira.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Photorealistic overhead-angle editorial kitchen photography, shot on 50mm f/1.8 lens. Everyday supermarket cocktail ingredients neatly laid out on a dark matte charcoal slate kitchen counter: two fresh green Tahiti limes, a halved ripe passionfruit, a small bunch of mint, a tray of ice cubes, and an ordinary clear glass. Moody low-key evening kitchen lighting with warm amber-orange side light, natural fruit textures, zero text, zero screens."
+    },
+    {
+      "id": "feat_02_filtro_ocasiao",
+      "section": "funcionalidades",
+      "title": "Filtro por Ocasião",
+      "filename_webp": "feat_02_filtro_ocasiao.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Photorealistic editorial lifestyle photography, shot on 50mm f/1.8 lens. Two distinct homemade cocktails resting side by side on a dark matte granite counter during an intimate evening gathering at home — one bright citrus spritz with orange slice and one refreshing lime-mint highball — with warm out-of-focus ambient candlelight in the dark background. Moody warm tungsten rim lighting, authentic cozy hosting vibe, zero text."
+    },
+    {
+      "id": "feat_03_receitas_5_ingredientes",
+      "section": "funcionalidades",
+      "title": "54 Receitas (Até 5 Ingredientes)",
+      "filename_webp": "feat_03_receitas_5_ingredientes.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Natural candid DSLR kitchen photography in a real Brazilian home, shot on 50mm f/1.8 lens. Five simple supermarket ingredients neatly arranged on a dark Brazilian black granite counter: a fresh green Tahiti lime, a small glass jar of sugar syrup, an ordinary stainless steel tablespoon, a plastic home ice cube tray, and a finished clear highball cocktail with ice and a lime wedge submerged inside the glass (NOT on the rim). Warm natural evening kitchen lighting, NO cocktail shaker, NO bar tools, completely realistic, zero text."
+    },
+    {
+      "id": "feat_04_comparativo_custo",
+      "section": "funcionalidades",
+      "title": "Comparativo de Custo por Copo",
+      "filename_webp": "feat_04_comparativo_custo.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Natural candid DSLR food photography in a real Brazilian home kitchen, shot on 50mm f/1.8 lens. A single gorgeous homemade passionfruit and lime gin drink in a clear glass tumbler filled with ice cubes and fresh passionfruit seeds inside, resting on a dark Brazilian black granite counter beside a wooden cutting board with halved limes. Warm natural evening kitchen lighting in soft focus (ordinary kitchen cabinets and tiles, NO cocktail shaker, NO barman equipment, NO floating orange slices), authentic home preparation, zero text."
+    },
+    {
+      "id": "feat_05_lista_compras",
+      "section": "funcionalidades",
+      "title": "Lista de Compras Automática",
+      "filename_webp": "feat_05_lista_compras.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Photorealistic editorial photography, shot on 50mm f/1.8 lens. A rustic dark kitchen counter with fresh market haul ready for a weekend party: a mesh bag of fresh limes, oranges, a bunch of mint, bottles of tonic and sparkling water, and a bowl of crystal ice cubes. Moody low-key lighting with warm amber-orange highlights, natural droplets on chilled bottles, zero text or labels."
+    },
+    {
+      "id": "feat_06_modo_preparo_rapido",
+      "section": "funcionalidades",
+      "title": "Modo Preparo Rápido",
+      "filename_webp": "feat_06_modo_preparo_rapido.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Natural candid DSLR photography in a real Brazilian home kitchen, shot on 50mm f/1.8 lens. Close-up of a person's hand in casual home clothing gently stirring ice cubes and fresh lime wedges inside a clear tall glass using an ordinary kitchen stainless steel spoon on a dark black granite counter. Warm natural evening kitchen lighting, realistic water condensation on the glass, NO fake flying sparks or glitter mist, NO barman uniform, completely authentic, zero text."
+    },
+    {
+      "id": "bonus_01_medidas_caseiras",
+      "section": "bonus",
+      "title": "Guia de Medidas Caseiras Sem Dosador",
+      "filename_webp": "bonus_01_medidas_caseiras.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Photorealistic editorial kitchen photography, shot on 50mm f/1.8 lens. An ordinary Brazilian kitchen measuring setup on a dark matte black granite counter: a classic stainless steel tablespoon, a standard small clear glass cup, fresh squeezed lime juice, and a glass filled with ice cubes. Moody low-key lighting with warm amber-orange highlights reflecting off the metal spoon and glass rims, ultra-realistic, zero text."
+    },
+    {
+      "id": "bonus_02_substituicoes",
+      "section": "bonus",
+      "title": "Guia de Substituições Inteligentes",
+      "filename_webp": "bonus_02_substituicoes.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Photorealistic editorial still-life photography, shot on 50mm f/1.8 lens. Smart everyday ingredient pairings arranged on a dark matte slate counter: fresh Tahiti lime beside yellow Sicilian lemon, brown demerara sugar beside honey in a small glass jar, and fresh rosemary sprigs beside mint leaves. Moody warm tungsten rim lighting, rich natural colors and textures, zero text."
+    },
+    {
+      "id": "bonus_03_checklist_anfitriao",
+      "section": "bonus",
+      "title": "Checklist do Anfitrião Express",
+      "filename_webp": "bonus_03_checklist_anfitriao.webp",
+      "aspect_ratio": "16:9",
+      "prompt": "Photorealistic editorial hosting photography, shot on 50mm f/1.8 lens. A well-prepared home party drink station on a dark matte black stone counter: a chilled bucket overflowing with clear ice cubes, four clean highball glasses lined up neatly, and a wooden board with freshly sliced limes and oranges ready for guests. Warm amber-orange evening rim light, crisp inviting atmosphere, zero text."
+    }
+  ]
+}
