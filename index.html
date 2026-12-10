@@ -264,19 +264,49 @@
             Faça drinks de <span class="text-[#FF4500] italic">R$ 45</span> do bar na sua casa gastando <span class="underline decoration-[#FF4500]/70 decoration-2 underline-offset-4">R$ 6</span>.
           </h1>
 
+          <!-- Mobile Showcase: Mockups dos Entregáveis logo abaixo do H1 -->
+          <div class="block lg:hidden pt-1 pb-2">
+            <div class="relative w-full max-w-xs mx-auto flex items-end justify-center select-none">
+              <div class="w-[62%] relative z-10 mockup-animate-ebook">
+                <img
+                  src="img/mockup_pack_ebook.webp"
+                  alt="Guia Completo 54 Drinks Ebook"
+                  class="w-full h-auto drop-shadow-[0_16px_32px_rgba(0,0,0,0.85)] object-contain block"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+              <div class="w-[46%] -ml-[16%] -mb-2 relative z-20 mockup-animate-phone">
+                <img
+                  src="img/mockup_pack_mobile.webp"
+                  alt="App Web Bar de Bolso no Celular"
+                  class="w-full h-auto drop-shadow-[0_18px_36px_rgba(0,0,0,0.9)] object-contain block"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <div class="text-center mt-2">
+              <span class="text-[11px] font-medium text-[#ffe0e0] bg-[#111111] border border-white/15 px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+                <iconify-icon icon="lucide:smartphone" class="text-[#FF4500] text-xs"></iconify-icon>
+                Ebook em PDF + App Web no Celular
+              </span>
+            </div>
+          </div>
+
           <p class="text-base sm:text-lg text-gray-300 font-light leading-relaxed max-w-2xl">
             Sem coqueteleira profissional, sem ingredientes raros e pronto em até <strong class="text-white font-medium">3 minutos</strong>. O aplicativo de bolso com <strong class="text-white font-medium">54 receitas padronizadas</strong> usando medidas caseiras (colher e copo) e o que você já encontra no mercado.
           </p>
 
           <!-- CTAs -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-            <a href="#oferta" class="btn-accent px-6 py-4 rounded-full font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 text-center">
+            <a href="#planos" class="btn-dynamic-cta px-6 py-4 rounded-full font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 text-center">
               <span>VER PLANOS A PARTIR DE R$ 19,90</span>
               <iconify-icon icon="lucide:arrow-right" class="text-lg"></iconify-icon>
             </a>
-            <a href="#funcionalidades" class="px-6 py-4 rounded-full font-medium text-sm sm:text-base border border-white/15 bg-white/5 hover:bg-white/10 text-gray-200 inline-flex items-center justify-center gap-2 transition-colors text-center">
-              <iconify-icon icon="lucide:smartphone" class="text-[#FF4500] text-lg"></iconify-icon>
-              <span>Pack Anfitrião Pro (R$39,90)</span>
+            <a href="#pack-vip" class="px-6 py-4 rounded-full font-medium text-sm sm:text-base border border-white/15 bg-white/5 hover:bg-white/10 text-gray-200 inline-flex items-center justify-center gap-2 transition-colors text-center">
+              <iconify-icon icon="lucide:sparkles" class="text-[#FF4500] text-lg"></iconify-icon>
+              <span>Pack Anfitrião Pro (R$ 39,90)</span>
             </a>
           </div>
 
@@ -297,8 +327,8 @@
           </div>
         </div>
 
-        <!-- Coluna Direita: Composição 3D Ebook + App Web no Celular -->
-        <div class="lg:col-span-5 relative mt-4 lg:mt-0">
+        <!-- Coluna Direita: Composição 3D Ebook + App Web no Celular (Desktop) -->
+        <div class="lg:col-span-5 relative hidden lg:block">
           <!-- Brilhos de fundo -->
           <div class="absolute -top-8 -left-8 w-64 h-64 rounded-full bg-[#FF4500]/15 blur-3xl -z-10"></div>
           <div class="absolute -bottom-8 -right-4 w-52 h-52 rounded-full bg-[#FF4500]/10 blur-2xl -z-10"></div>
